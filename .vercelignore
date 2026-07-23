@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+apps/api/node_modules/
+apps/web/node_modules/
+dist/
+apps/api/dist/
+apps/web/dist/
+coverage/
+.codex-run/
+npm-debug.log*
+*.log

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "apps/api/src/serverless.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "apps/web/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "apps/api/src/serverless.js"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "apps/web/dist/assets/$1"
+    },
+    {
+      "src": "/(.*\\.(?:js|css|map|ico|png|jpg|jpeg|gif|svg|webp|woff|woff2|ttf|txt|json))",
+      "dest": "apps/web/dist/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "apps/web/dist/index.html"
+    }
+  ]
+}
